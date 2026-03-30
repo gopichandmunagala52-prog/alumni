@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs - Alumni Network</title>
+<link rel="stylesheet" href="jobs.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <h2 class="nav-logo">Alumni Network</h2>
+        <ul class="dropdown-menu">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="changepassword.html">Change Password</a></li>
+        </ul>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="profile.html" class="profile-link">&#128100;</a></li>
+            <li><a href="index.html" class="logout-btn">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="jobs-content">
+    <div class="container">
+        <h1>Job Opportunities</h1>
+        <p>Discover exciting career opportunities shared by fellow alumni and partners.</p>
+
+        <div class="job-filters">
+            <input type="text" placeholder="Search jobs..." class="search-input">
+            <select class="filter-select">
+                <option>All Categories</option>
+                <option>Technology</option>
+                <option>Finance</option>
+                <option>Healthcare</option>
+                <option>Education</option>
+                <option>Marketing</option>
+            </select>
+            <select class="filter-select">
+                <option>All Locations</option>
+                <option>Remote</option>
+                <optgroup label="United States">
+                    <option>San Francisco, CA</option>
+                    <option>Silicon Valley, CA</option>
+                    <option>New York, NY</option>
+                    <option>Seattle, WA</option>
+                    <option>Austin, TX</option>
+                    <option>Boston, MA</option>
+                    <option>Los Angeles, CA</option>
+                    <option>Chicago, IL</option>
+                    <option>Denver, CO</option>
+                    <option>Miami, FL</option>
+                </optgroup>
+                <optgroup label="India">
+                    <option>Bangalore, Karnataka</option>
+                    <option>Hyderabad, Telangana</option>
+                    <option>Pune, Maharashtra</option>
+                    <option>Chennai, Tamil Nadu</option>
+                    <option>Mumbai, Maharashtra</option>
+                    <option>Delhi, NCR</option>
+                    <option>Noida, Uttar Pradesh</option>
+                    <option>Gurgaon, Haryana</option>
+                    <option>Kolkata, West Bengal</option>
+                    <option>Ahmedabad, Gujarat</option>
+                </optgroup>
+                <optgroup label="United Kingdom">
+                    <option>London, England</option>
+                    <option>Cambridge, England</option>
+                    <option>Edinburgh, Scotland</option>
+                    <option>Manchester, England</option>
+                    <option>Birmingham, England</option>
+                </optgroup>
+                <optgroup label="Other">
+                    <option>Singapore</option>
+                    <option>Toronto, Canada</option>
+                    <option>Sydney, Australia</option>
+                    <option>Berlin, Germany</option>
+                    <option>Amsterdam, Netherlands</option>
+                </optgroup>
+            </select>
+            <button id="post-job-btn" class="post-job-btn">Post a Job</button>
+        </div>
+
+        <!-- Job Posting Modal -->
+        <div id="job-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Post a Job Opportunity</h2>
+                <form id="job-form">
+                    <label for="job-title">Job Title *</label>
+                    <input type="text" id="job-title" required>
+
+                    <label for="job-company">Company *</label>
+                    <input type="text" id="job-company" required>
+
+                    <label for="job-location">Location</label>
+                    <select id="job-location">
+                        <option value="">Select Location</option>
+                        <option value="Remote">Remote</option>
+                        <optgroup label="United States">
+                            <option value="San Francisco, CA">San Francisco, CA</option>
+                            <option value="Silicon Valley, CA">Silicon Valley, CA</option>
+                            <option value="New York, NY">New York, NY</option>
+                            <option value="Seattle, WA">Seattle, WA</option>
+                            <option value="Austin, TX">Austin, TX</option>
+                            <option value="Boston, MA">Boston, MA</option>
+                            <option value="Los Angeles, CA">Los Angeles, CA</option>
+                            <option value="Chicago, IL">Chicago, IL</option>
+                            <option value="Denver, CO">Denver, CO</option>
+                            <option value="Miami, FL">Miami, FL</option>
+                        </optgroup>
+                        <optgroup label="India">
+                            <option value="Bangalore, Karnataka">Bangalore, Karnataka</option>
+                            <option value="Hyderabad, Telangana">Hyderabad, Telangana</option>
+                            <option value="Pune, Maharashtra">Pune, Maharashtra</option>
+                            <option value="Chennai, Tamil Nadu">Chennai, Tamil Nadu</option>
+                            <option value="Mumbai, Maharashtra">Mumbai, Maharashtra</option>
+                            <option value="Delhi, NCR">Delhi, NCR</option>
+                            <option value="Noida, Uttar Pradesh">Noida, Uttar Pradesh</option>
+                            <option value="Gurgaon, Haryana">Gurgaon, Haryana</option>
+                            <option value="Kolkata, West Bengal">Kolkata, West Bengal</option>
+                            <option value="Ahmedabad, Gujarat">Ahmedabad, Gujarat</option>
+                        </optgroup>
+                        <optgroup label="United Kingdom">
+                            <option value="London, England">London, England</option>
+                            <option value="Cambridge, England">Cambridge, England</option>
+                            <option value="Edinburgh, Scotland">Edinburgh, Scotland</option>
+                            <option value="Manchester, England">Manchester, England</option>
+                            <option value="Birmingham, England">Birmingham, England</option>
+                        </optgroup>
+                        <optgroup label="Other">
+                            <option value="Singapore">Singapore</option>
+                            <option value="Toronto, Canada">Toronto, Canada</option>
+                            <option value="Sydney, Australia">Sydney, Australia</option>
+                            <option value="Berlin, Germany">Berlin, Germany</option>
+                            <option value="Amsterdam, Netherlands">Amsterdam, Netherlands</option>
+                        </optgroup>
+                    </select>
+
+                    <label for="job-description">Description</label>
+                    <textarea id="job-description" rows="4" placeholder="Describe the job requirements, responsibilities, etc."></textarea>
+
+                    <label for="job-link">Application Link</label>
+                    <input type="url" id="job-link" placeholder="https://company.com/careers/job-id">
+
+                    <button type="submit" class="submit-btn">Post Job</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Job Modal -->
+        <div id="edit-job-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close edit-close">&times;</span>
+                <h2>Edit Job Opportunity</h2>
+                <form id="edit-job-form">
+                    <input type="hidden" id="edit-job-id">
+                    <label for="edit-job-title">Job Title *</label>
+                    <input type="text" id="edit-job-title" required>
+
+                    <label for="edit-job-company">Company *</label>
+                    <input type="text" id="edit-job-company" required>
+
+                    <label for="edit-job-location">Location</label>
+                    <select id="edit-job-location">
+                        <option value="">Select Location</option>
+                        <option value="Remote">Remote</option>
+                        <optgroup label="United States">
+                            <option value="San Francisco, CA">San Francisco, CA</option>
+                            <option value="Silicon Valley, CA">Silicon Valley, CA</option>
+                            <option value="New York, NY">New York, NY</option>
+                            <option value="Seattle, WA">Seattle, WA</option>
+                            <option value="Austin, TX">Austin, TX</option>
+                            <option value="Boston, MA">Boston, MA</option>
+                            <option value="Los Angeles, CA">Los Angeles, CA</option>
+                            <option value="Chicago, IL">Chicago, IL</option>
+                            <option value="Denver, CO">Denver, CO</option>
+                            <option value="Miami, FL">Miami, FL</option>
+                        </optgroup>
+                        <optgroup label="India">
+                            <option value="Bangalore, Karnataka">Bangalore, Karnataka</option>
+                            <option value="Hyderabad, Telangana">Hyderabad, Telangana</option>
+                            <option value="Pune, Maharashtra">Pune, Maharashtra</option>
+                            <option value="Chennai, Tamil Nadu">Chennai, Tamil Nadu</option>
+                            <option value="Mumbai, Maharashtra">Mumbai, Maharashtra</option>
+                            <option value="Delhi, NCR">Delhi, NCR</option>
+                            <option value="Noida, Uttar Pradesh">Noida, Uttar Pradesh</option>
+                            <option value="Gurgaon, Haryana">Gurgaon, Haryana</option>
+                            <option value="Kolkata, West Bengal">Kolkata, West Bengal</option>
+                            <option value="Ahmedabad, Gujarat">Ahmedabad, Gujarat</option>
+                        </optgroup>
+                        <optgroup label="United Kingdom">
+                            <option value="London, England">London, England</option>
+                            <option value="Cambridge, England">Cambridge, England</option>
+                            <option value="Edinburgh, Scotland">Edinburgh, Scotland</option>
+                            <option value="Manchester, England">Manchester, England</option>
+                            <option value="Birmingham, England">Birmingham, England</option>
+                        </optgroup>
+                        <optgroup label="Other">
+                            <option value="Singapore">Singapore</option>
+                            <option value="Toronto, Canada">Toronto, Canada</option>
+                            <option value="Sydney, Australia">Sydney, Australia</option>
+                            <option value="Berlin, Germany">Berlin, Germany</option>
+                            <option value="Amsterdam, Netherlands">Amsterdam, Netherlands</option>
+                        </optgroup>
+                    </select>
+
+                    <label for="edit-job-description">Description</label>
+                    <textarea id="edit-job-description" rows="4" placeholder="Describe the job requirements, responsibilities, etc."></textarea>
+
+                    <label for="edit-job-link">Application Link</label>
+                    <input type="url" id="edit-job-link" placeholder="https://company.com/careers/job-id">
+
+                    <button type="submit" class="submit-btn">Update Job</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="jobs-grid" id="jobs-grid">
+            <!-- Jobs will be loaded dynamically -->
+        </div>
+            <!-- Jobs will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+const jobsGrid = document.getElementById('jobs-grid');
+const postJobBtn = document.getElementById('post-job-btn');
+const jobModal = document.getElementById('job-modal');
+const closeBtn = document.querySelector('.close');
+const jobForm = document.getElementById('job-form');
+
+// Filter elements
+const searchInput = document.querySelector('.search-input');
+const categoryFilter = document.querySelectorAll('.filter-select')[0];
+const locationFilter = document.querySelectorAll('.filter-select')[1];
+
+// Edit modal elements
+const editJobModal = document.getElementById('edit-job-modal');
+const editCloseBtn = document.querySelector('.edit-close');
+const editJobForm = document.getElementById('edit-job-form');
+
+// Filter event listeners
+searchInput.addEventListener('input', filterAndRenderJobs);
+categoryFilter.addEventListener('change', filterAndRenderJobs);
+locationFilter.addEventListener('change', filterAndRenderJobs);
+
+// Modal controls
+postJobBtn.addEventListener('click', () => {
+    jobModal.style.display = 'block';
+});
+
+closeBtn.addEventListener('click', () => {
+    jobModal.style.display = 'none';
+});
+
+editCloseBtn.addEventListener('click', () => {
+    editJobModal.style.display = 'none';
+});
+
+window.addEventListener('click', (event) => {
+    if (event.target === jobModal) {
+        jobModal.style.display = 'none';
+    }
+    if (event.target === editJobModal) {
+        editJobModal.style.display = 'none';
+    }
+});
+
+// Job form submission
+jobForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+        const jobData = {
+            title: document.getElementById('job-title').value,
+            company: document.getElementById('job-company').value,
+            location: document.getElementById('job-location').value,
+            description: document.getElementById('job-description').value,
+            application_link: document.getElementById('job-link').value
+        };
+
+        await JobService.create(jobData);
+        alert('Job posted successfully!');
+        jobModal.style.display = 'none';
+        jobForm.reset();
+        loadJobs(); // Reload jobs list
+    } catch (error) {
+        console.error('Error posting job:', error);
+        alert('Error posting job: ' + error.message);
+    }
+});
+
+// Edit job form submission
+editJobForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+        const jobId = document.getElementById('edit-job-id').value;
+        const jobData = {
+            title: document.getElementById('edit-job-title').value,
+            company: document.getElementById('edit-job-company').value,
+            location: document.getElementById('edit-job-location').value,
+            description: document.getElementById('edit-job-description').value,
+            application_link: document.getElementById('edit-job-link').value
+        };
+
+        await JobService.update(jobId, jobData);
+        alert('Job updated successfully!');
+        editJobModal.style.display = 'none';
+        loadJobs(); // Reload jobs list
+    } catch (error) {
+        console.error('Error updating job:', error);
+        alert('Error updating job: ' + error.message);
+    }
+});
+
+let allJobs = [];
+let allReactions = {};
+let currentUserId = null;
+
+async function loadJobs() {
+  try {
+    const [jobsResponse, userResponse] = await Promise.all([
+      JobService.all(),
+      AlumniService.me()
+    ]);
+    allJobs = jobsResponse.data;
+    currentUserId = userResponse.id;
+
+    if (currentUserId && allJobs.length > 0) {
+      const jobIds = allJobs.map(job => job.id);
+      const reactionsResponse = await JobService.getReactions(jobIds);
+      allReactions = reactionsResponse.data;
+    }
+
+    filterAndRenderJobs();
+  } catch (error) {
+    jobsGrid.innerHTML = '<p>Error loading jobs.</p>';
+    console.error(error);
+  }
+}
+
+function filterAndRenderJobs() {
+  const searchTerm = searchInput.value.toLowerCase();
+  const selectedCategory = categoryFilter.value;
+  const selectedLocation = locationFilter.value;
+
+  const filteredJobs = allJobs.filter(job => {
+    const matchesSearch = job.title.toLowerCase().includes(searchTerm) ||
+                         job.company.toLowerCase().includes(searchTerm) ||
+                         (job.description && job.description.toLowerCase().includes(searchTerm));
+    const matchesCategory = selectedCategory === 'All Categories' || !selectedCategory || job.category === selectedCategory;
+    const matchesLocation = selectedLocation === 'All Locations' || !selectedLocation || job.location === selectedLocation;
+    return matchesSearch && matchesCategory && matchesLocation;
+  });
+
+  renderJobs(filteredJobs, currentUserId, allReactions);
+}
+
+function renderJobs(jobs, currentUserId, reactions) {
+  if (!jobs || !jobs.length) {
+    jobsGrid.innerHTML = '<p>No jobs available.</p>';
+    return;
+  }
+  jobsGrid.innerHTML = jobs.map(job => {
+    const jobReactions = reactions[job.id] || { like: 0, dislike: 0, userReaction: null };
+    const likeActive = jobReactions.userReaction === 'like' ? 'active' : '';
+    const dislikeActive = jobReactions.userReaction === 'dislike' ? 'active' : '';
+    return `
+    <div class="job-card">
+      <div class="job-header">
+        <h3>${job.title}</h3>
+        ${job.posted_by_name ? `<span class="posted-by">Posted by: ${job.posted_by_name}</span>` : `<span class="posted-by">Posted by: Community Member</span>`}
+        <span class="company">${job.company}</span>
+      </div>
+      <div class="job-details">
+        <span class="location">${job.location || 'Remote'}</span>
+        <span class="type">Full-time</span>
+      </div>
+      <p class="job-description">${job.description || 'No description.'}</p>
+      ${job.application_link ? `<p class="job-link"><a href="${job.application_link}" target="_blank" rel="noopener noreferrer">Apply Here</a></p>` : ''}
+      <div class="job-reactions">
+        <button class="reaction-btn like-btn ${likeActive}" data-job-id="${job.id}" data-reaction="like">
+          👍 ${jobReactions.like}
+        </button>
+        <button class="reaction-btn dislike-btn ${dislikeActive}" data-job-id="${job.id}" data-reaction="dislike">
+          👎 ${jobReactions.dislike}
+        </button>
+      </div>
+      <div class="job-actions">
+        <button class="apply-btn" data-job-id="${job.id}">Apply Now</button>
+        ${!job.posted_by || job.posted_by === currentUserId ? `
+          <button class="edit-btn" data-job-id="${job.id}">Edit Job</button>
+          <button class="delete-btn" data-job-id="${job.id}">Delete Job</button>
+        ` : ''}
+      </div>
+    </div>
+  `}).join('');
+
+  // Add event listeners to all buttons
+  document.querySelectorAll('.apply-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const jobId = parseInt(e.target.getAttribute('data-job-id'));
+      applyForJob(jobId, e.target);
+    });
+  });
+
+  document.querySelectorAll('.edit-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const jobId = parseInt(e.target.getAttribute('data-job-id'));
+      editJob(jobId);
+    });
+  });
+
+  document.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const jobId = parseInt(e.target.getAttribute('data-job-id'));
+      deleteJob(jobId);
+    });
+  });
+
+  document.querySelectorAll('.reaction-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const jobId = parseInt(e.target.getAttribute('data-job-id'));
+      const reaction = e.target.getAttribute('data-reaction');
+      reactToJob(jobId, reaction, e.target);
+    });
+  });
+}
+
+async function editJob(jobId) {
+  try {
+    // Find the job data from the current jobs list
+    const jobs = await JobService.all();
+    const job = jobs.data.find(j => j.id === jobId);
+
+    if (job) {
+      // Populate the edit form
+      document.getElementById('edit-job-id').value = job.id;
+      document.getElementById('edit-job-title').value = job.title;
+      document.getElementById('edit-job-company').value = job.company;
+      document.getElementById('edit-job-location').value = job.location || '';
+      document.getElementById('edit-job-description').value = job.description || '';
+      document.getElementById('edit-job-link').value = job.application_link || '';
+
+      // Show the edit modal
+      editJobModal.style.display = 'block';
+    }
+  } catch (error) {
+    console.error('Error loading job for editing:', error);
+    alert('Error loading job details: ' + error.message);
+  }
+}
+
+async function deleteJob(jobId) {
+  if (!confirm('Are you sure you want to delete this job?')) {
+    return;
+  }
+  try {
+    await JobService.delete(jobId);
+    alert('Job deleted successfully!');
+    loadJobs(); // Reload jobs list
+  } catch (error) {
+    console.error('Error deleting job:', error);
+    alert('Error deleting job: ' + error.message);
+  }
+}
+
+async function reactToJob(jobId, reactionType, buttonElement) {
+  try {
+    const response = await JobService.setReaction(jobId, reactionType);
+    const { counts, userReaction } = response.data;
+
+    // Update allReactions
+    allReactions[jobId] = { ...allReactions[jobId], ...counts, userReaction };
+
+    // Update the counts and active states
+    const jobCard = buttonElement.closest('.job-card');
+    const likeBtn = jobCard.querySelector('.like-btn');
+    const dislikeBtn = jobCard.querySelector('.dislike-btn');
+
+    likeBtn.textContent = `👍 ${counts.like}`;
+    dislikeBtn.textContent = `👎 ${counts.dislike}`;
+
+    likeBtn.classList.toggle('active', userReaction === 'like');
+    dislikeBtn.classList.toggle('active', userReaction === 'dislike');
+  } catch (error) {
+    console.error('Error reacting to job:', error);
+    alert('Error: ' + (error.message || 'Failed to react to the job.'));
+  }
+}
+
+async function applyForJob(jobId, buttonElement) {
+  try {
+    buttonElement.disabled = true;
+    buttonElement.textContent = 'Applying...';
+
+    const response = await JobService.apply(jobId);
+    alert('✓ Application submitted successfully!');
+    buttonElement.textContent = 'Applied';
+    buttonElement.classList.add('applied');
+  } catch (error) {
+    alert('Error: ' + (error.message || 'Failed to apply for the job.'));
+    buttonElement.disabled = false;
+    buttonElement.textContent = 'Apply Now';
+    console.error(error);
+  }
+}
+
+document.querySelector('.logout-btn').addEventListener('click', (e) => {
+  e.preventDefault();
+  logout();
+});
+
+// Check user type and hide job posting for current students
+async function checkUserTypeAndHidePostJob() {
+  try {
+    // First try to get from localStorage (faster)
+    let userType = localStorage.getItem('userType');
+    
+    // If not in localStorage, fetch from API
+    if (!userType) {
+      const userProfile = await AlumniService.me();
+      userType = userProfile.user_type;
+      if (userProfile) {
+        localStorage.setItem('userType', userType);
+        localStorage.setItem('userName', userProfile.name || '');
+      }
+    }
+    
+    console.log('User Account Type:', userType);
+    
+    if (userType === 'Current Student') {
+      console.log('Current student detected - hiding job posting button');
+      postJobBtn.style.display = 'none';
+      
+      // Also add a message
+      const message = document.createElement('div');
+      message.style.cssText = 'color: #ff6b6b; text-align: center; margin-top: 10px; font-weight: bold; font-size: 14px; padding: 10px; background-color: #ffe0e0; border-radius: 5px;';
+      message.textContent = '❌ Only alumni can post jobs. Current students can view and apply to jobs.';
+      postJobBtn.parentElement.appendChild(message);
+    } else if (userType === 'Alumni') {
+      console.log('Alumni detected - showing job posting button');
+      postJobBtn.style.display = 'block';
+    }
+  } catch (error) {
+    console.error('Error checking user type:', error);
+  }
+}
+
+loadJobs();
+checkUserTypeAndHidePostJob();
+</script>
+
+</body>
+</html>

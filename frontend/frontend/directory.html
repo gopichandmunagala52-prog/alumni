@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Directory - Alumni Network</title>
+<link rel="stylesheet" href="directory.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <h2 class="nav-logo">Alumni Network</h2>
+        <ul class="dropdown-menu">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="profile.html" class="profile-link">&#128100;</a></li>
+            <li><a href="index.html" class="logout-btn">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="directory-content">
+    <div class="container">
+        <h1>Alumni Directory</h1>
+        <p>Connect with fellow alumni from your graduation year and discover shared connections.</p>
+
+        <div class="directory-search">
+            <div class="search-filters">
+                <input type="text" placeholder="Search by name..." class="search-input" id="name-search">
+                <select class="filter-select" id="year-filter">
+                    <option value="">All Years</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                </select>
+                <select class="filter-select" id="major-filter">
+                    <option value="">All Majors</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Business">Business</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Science">Science</option>
+                    <option value="Education">Education</option>
+                </select>
+            </div>
+            <div class="search-stats">
+                <span id="results-count">Showing 24 alumni</span>
+            </div>
+        </div>
+
+        <div class="directory-grid" id="directory-grid"></div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+let currentUser = null;
+let allAlumni = [];
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    currentUser = await AlumniService.me();
+    const resp = await AlumniService.list();
+    allAlumni = Array.isArray(resp) ? resp : (resp.data || []);
+    loadAlumni(allAlumni);
+  } catch (error) {
+    console.error('Error loading alumni:', error);
+    // Fallback to dummy data if API fails
+    loadDummyAlumni();
+  }
+
+  setupFilters();
+});
+
+function loadAlumni(alumni) {
+  const grid = document.getElementById('directory-grid');
+  grid.innerHTML = '';
+
+  alumni.forEach(alum => {
+    if (alum.id === currentUser.id) return; // Don't show self
+
+    const initials = alum.name.split(' ').map(n => n[0]).join('').toUpperCase();
+    const card = document.createElement('div');
+    card.className = 'alumni-card';
+    card.setAttribute('data-year', alum.graduation_year || '');
+    card.setAttribute('data-major', ''); // No major field
+    card.setAttribute('data-location', alum.location || '');
+
+    card.innerHTML = `
+      <div class="alumni-avatar">${initials}</div>
+      <div class="alumni-info">
+        <h3>${alum.name}</h3>
+        <p class="alumni-details">Class of ${alum.graduation_year || 'N/A'}</p>
+        <p class="alumni-company">${alum.job_title || 'N/A'} at ${alum.company || 'N/A'}</p>
+        <p class="alumni-location">📍 ${alum.location || 'N/A'}</p>
+        <div class="alumni-actions">
+          <button class="connect-btn">Connect</button>
+          <button class="message-btn" data-user-id="${alum.id}">Message</button>
+        </div>
+      </div>
+    `;
+
+    // Add event listener for message button
+    const messageBtn = card.querySelector('.message-btn');
+    messageBtn.addEventListener('click', () => startChat(alum.id));
+
+    grid.appendChild(card);
+  });
+
+  updateResultsCount();
+}
+
+function startChat(otherUserId) {
+  // Redirect to chat page with user ID
+  window.location.href = `chat.html?user=${otherUserId}`;
+}
+
+function loadDummyAlumni() {
+  // Fallback dummy data
+  const dummyAlumni = [
+    { id: 1, name: 'Alex Johnson', graduation_year: 2023, job_title: 'Software Engineer', company: 'TechCorp', location: 'San Francisco' },
+    { id: 2, name: 'Sarah Martinez', graduation_year: 2022, job_title: 'Marketing Manager', company: 'Global Solutions', location: 'New York' },
+    // Add more as needed
+  ];
+  loadAlumni(dummyAlumni);
+}
+
+function setupFilters() {
+  const nameSearch = document.getElementById('name-search');
+  const yearFilter = document.getElementById('year-filter');
+  const majorFilter = document.getElementById('major-filter');
+
+  [nameSearch, yearFilter, majorFilter].forEach(input => {
+    input.addEventListener('input', filterAlumni);
+    input.addEventListener('change', filterAlumni);
+  });
+}
+
+function filterAlumni() {
+  const nameQuery = document.getElementById('name-search').value.toLowerCase().trim();
+  const yearQuery = document.getElementById('year-filter').value;
+  const majorQuery = document.getElementById('major-filter').value;
+
+  const cards = document.querySelectorAll('.alumni-card');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const name = card.querySelector('h3').textContent.toLowerCase();
+    const year = card.getAttribute('data-year');
+    const major = card.getAttribute('data-major');
+
+    const matchesName = !nameQuery || name.includes(nameQuery);
+    const matchesYear = !yearQuery || year === yearQuery;
+    const matchesMajor = !majorQuery || major === majorQuery;
+
+    if (matchesName && matchesYear && matchesMajor) {
+      card.style.display = 'block';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  updateResultsCount(visibleCount);
+}
+
+function updateResultsCount(count) {
+  const resultsCount = document.getElementById('results-count');
+  if (count !== undefined) {
+    resultsCount.textContent = `Showing ${count} alumni`;
+  } else {
+    const visible = document.querySelectorAll('.alumni-card[style*="block"], .alumni-card:not([style])').length;
+    resultsCount.textContent = `Showing ${visible} alumni`;
+  }
+}
+</script>
+
+</body>
+</html>

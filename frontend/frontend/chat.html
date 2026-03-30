@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat - Alumni Network</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <h2 class="nav-logo">Alumni Network</h2>
+        <ul class="dropdown-menu">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="changepassword.html">Change Password</a></li>
+        </ul>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="profile.html" class="profile-link">&#128100;</a></li>
+            <li><a href="index.html" class="logout-btn">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="chat-container">
+    <div class="chat-sidebar">
+        <div class="sidebar-header">
+            <h3>Conversations</h3>
+            <button id="new-chat-btn" class="new-chat-btn" title="Start new conversation">+</button>
+        </div>
+        <input type="text" placeholder="Search alumni..." class="search-input" id="alumni-search">
+        <div id="search-results" class="search-results" style="display: none;">
+            <!-- Search results will be shown here -->
+        </div>
+        <div id="conversations-list">
+            <!-- Conversations will be loaded here -->
+        </div>
+    </div>
+
+    <div class="chat-main">
+        <div class="chat-header" id="chat-header">
+            <p>Select a conversation to start chatting</p>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <!-- Messages will be loaded here -->
+        </div>
+
+        <div class="chat-input" id="chat-input" style="display: none;">
+            <input type="text" placeholder="Type your message..." class="message-input" id="message-input">
+            <button class="send-btn" id="send-btn">Send</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="api.js"></script>
+<script src="chat.js"></script>
+
+</body>
+</html>

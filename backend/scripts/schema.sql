@@ -1,0 +1,112 @@
+CREATE DATABASE IF NOT EXISTS alumni_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE alumni_db;
+
+CREATE TABLE IF NOT EXISTS alumni (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  user_type VARCHAR(50) DEFAULT 'Alumni',
+  year_of_studying VARCHAR(50) NULL,
+  student_id VARCHAR(50) NULL UNIQUE,
+  alumni_id VARCHAR(50) NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  graduation_year YEAR NULL,
+  company VARCHAR(255) NULL,
+  job_title VARCHAR(255) NULL,
+  location VARCHAR(255) NULL,
+  bio TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Add columns if they don't exist (for existing databases)
+ALTER TABLE alumni ADD COLUMN IF NOT EXISTS student_id VARCHAR(50) NULL UNIQUE;
+ALTER TABLE alumni ADD COLUMN IF NOT EXISTS alumni_id VARCHAR(50) NULL UNIQUE;
+
+CREATE TABLE IF NOT EXISTS events (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  event_date DATE NOT NULL,
+  time VARCHAR(20),
+  location VARCHAR(255),
+  type VARCHAR(100),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Add type column if it doesn't exist (for existing databases)
+ALTER TABLE events ADD COLUMN IF NOT EXISTS type VARCHAR(100) AFTER location;
+ALTER TABLE events ADD COLUMN IF NOT EXISTS time VARCHAR(20) AFTER event_date;
+
+-- Clear all existing events
+DELETE FROM events;
+
+CREATE TABLE IF NOT EXISTS jobs (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title VARCHAR(255) NOT NULL,
+  company VARCHAR(255) NOT NULL,
+  location VARCHAR(255),
+  description TEXT,
+  application_link VARCHAR(500),
+  category VARCHAR(100),
+  posted_by INT UNSIGNED NULL,
+  posted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  FOREIGN KEY (posted_by) REFERENCES alumni(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Add posted_by column if it doesn't exist (for existing databases)
+ALTER TABLE jobs ADD COLUMN IF NOT EXISTS posted_by INT UNSIGNED NULL AFTER application_link;
+ALTER TABLE jobs ADD CONSTRAINT fk_jobs_posted_by FOREIGN KEY (posted_by) REFERENCES alumni(id) ON DELETE SET NULL;
+ALTER TABLE jobs ADD COLUMN IF NOT EXISTS category VARCHAR(100) AFTER application_link;
+
+CREATE TABLE IF NOT EXISTS job_reactions (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  job_id INT UNSIGNED NOT NULL,
+  alumni_id INT UNSIGNED NOT NULL,
+  reaction_type ENUM('like', 'dislike') NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE,
+  FOREIGN KEY (alumni_id) REFERENCES alumni(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_reaction (job_id, alumni_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS job_applications (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  job_id INT UNSIGNED NOT NULL,
+  alumni_id INT UNSIGNED NOT NULL,
+  application_status VARCHAR(50) DEFAULT 'pending',
+  applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE,
+  FOREIGN KEY (alumni_id) REFERENCES alumni(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_application (job_id, alumni_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS conversations (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  participant1_id INT UNSIGNED NOT NULL,
+  participant2_id INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  FOREIGN KEY (participant1_id) REFERENCES alumni(id) ON DELETE CASCADE,
+  FOREIGN KEY (participant2_id) REFERENCES alumni(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_conversation (participant1_id, participant2_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  conversation_id INT UNSIGNED NOT NULL,
+  sender_id INT UNSIGNED NOT NULL,
+  content TEXT NOT NULL,
+  sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
+  FOREIGN KEY (sender_id) REFERENCES alumni(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <h2 class="nav-logo">Alumni Network</h2>
+        <ul class="dropdown-menu">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="changepassword.html">Change Password</a></li>
+        </ul>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="profile.html" class="profile-link">&#128100;</a></li>
+            <li><a href="index.html" class="logout-btn">Logout</a></li>
+
+        </ul>
+    </div>
+</nav>
+
+<div class="dashboard-content">
+    
+    <div class="container">
+        
+        <h1>Welcome back, <span id="user-name">Alumni</span>!</h1>
+        <p>Stay connected with your college community and explore new opportunities.</p>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Recent Updates</h3>
+                <p>Check out the latest news and events from your alumni network.</p>
+                <a href="update.html" class="card-link">View Updates</a>
+            </div>
+            <div class="card">
+                <h3>Job Opportunities</h3>
+                <p>Discover exciting career opportunities shared by fellow alumni.</p>
+                <a href="jobs.html" class="card-link">Browse Jobs</a>
+            </div>
+            <div class="card">
+                <h3>Networking Events</h3>
+                <p>Join upcoming events and connect with alumni in your area.</p>
+                <a href="events.html" class="card-link">View Events</a>
+            </div>
+            <div class="card">
+                <h3>Alumni Directory</h3>
+                <p>Find and connect with alumni from your graduation year.</p>
+                <a href="directory.html" class="card-link">Search Directory</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+async function loadDashboard() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = 'login.html';
+    return;
+  }
+  try {
+    const response = await AlumniService.me();
+    // response is already unwrapped user object (not { success, data })
+    document.getElementById('user-name').textContent = response.name.split(' ')[0];
+  } catch (error) {
+    console.error('Dashboard error:', error);
+    logout();
+  }
+}
+
+document.querySelector('.logout-btn').addEventListener('click', (e) => {
+  e.preventDefault();
+  logout();
+});
+
+loadDashboard();
+</script>
+
+</body>
+</html>

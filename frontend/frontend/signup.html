@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Signup</title>
+<link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+<h1>Alumni Social Network</h1>
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<form id="signup-form">
+
+<label>Account Type *</label>
+<select id="user_type" name="user_type" required>
+  <option value="">Select Account Type</option>
+  <option value="Alumni">Alumni</option>
+  <option value="Current Student">Current Student</option>
+</select>
+
+<label>Name</label>
+<input id="name" name="name" type="text" placeholder="Enter your name" required>
+
+<label>Email</label>
+<input id="email" name="email" type="email" placeholder="Enter email" required>
+
+<label>Password</label>
+<input id="password" name="password" type="password" placeholder="Create password" required>
+
+<!-- Alumni Field -->
+<div id="alumni-fields" style="display: none;">
+  <label>Alumni ID (starts with AL) *</label>
+  <input id="alumni_id" name="alumni_id" type="text" placeholder="Example: AL12345" pattern="^AL.*" required>
+
+  <label>Graduation Year</label>
+  <input id="graduation_year" name="graduation_year" type="text" placeholder="Example: 2022">
+</div>
+
+<!-- Current Student Field -->
+<div id="student-fields" style="display: none;">
+  <label>Student ID (starts with ST) *</label>
+  <input id="student_id" name="student_id" type="text" placeholder="Example: ST12345" pattern="^ST.*" required>
+  
+  <label>Year of Studying</label>
+  <select id="year_of_studying" name="year_of_studying">
+    <option value="">Select Year</option>
+    <option value="1st Year">1st Year</option>
+    <option value="2nd Year">2nd Year</option>
+    <option value="3rd Year">3rd Year</option>
+    <option value="4th Year">4th Year</option>
+  </select>
+</div>
+
+<!-- Alumni Only Fields -->
+<div id="alumni-work-fields" style="display: none;">
+  <label>Company</label>
+  <input id="company" name="company" type="text" placeholder="Current company">
+
+  <label>Job Title</label>
+  <input id="job_title" name="job_title" type="text" placeholder="Current job title">
+</div>
+
+<label>Location</label>
+<input id="location" name="location" type="text" placeholder="Current location">
+
+<label>Bio</label>
+<textarea id="bio" name="bio" placeholder="Short bio (optional)"></textarea>
+
+<button type="submit">Register</button>
+
+</form>
+
+<br>
+
+<a href="login.html">Back to Login</a>
+
+</div>
+
+<script src="api.js"></script>
+<script>
+const signupForm = document.getElementById('signup-form');
+const userTypeSelect = document.getElementById('user_type');
+const alumniFields = document.getElementById('alumni-fields');
+const studentFields = document.getElementById('student-fields');
+const alumniWorkFields = document.getElementById('alumni-work-fields');
+
+// Toggle fields based on account type
+userTypeSelect.addEventListener('change', (e) => {
+  console.log('Account type changed to:', e.target.value);
+  
+  if (e.target.value === 'Alumni') {
+    // Show alumni specific fields
+    alumniFields.style.display = 'block';
+    alumniWorkFields.style.display = 'block';
+    studentFields.style.display = 'none';
+    
+    document.getElementById('alumni_id').required = true;
+    document.getElementById('graduation_year').required = false;
+    document.getElementById('year_of_studying').required = false;
+    document.getElementById('student_id').required = false;
+    
+  } else if (e.target.value === 'Current Student') {
+    // Show student specific fields
+    alumniFields.style.display = 'none';
+    alumniWorkFields.style.display = 'none';
+    studentFields.style.display = 'block';
+    
+    document.getElementById('alumni_id').required = false;
+    document.getElementById('graduation_year').required = false;
+    document.getElementById('year_of_studying').required = false;
+    document.getElementById('student_id').required = true;
+    
+  } else {
+    // Hide all conditional fields
+    alumniFields.style.display = 'none';
+    alumniWorkFields.style.display = 'none';
+    studentFields.style.display = 'none';
+    
+    document.getElementById('alumni_id').required = false;
+    document.getElementById('graduation_year').required = false;
+    document.getElementById('year_of_studying').required = false;
+    document.getElementById('student_id').required = false;
+  }
+});
+
+signupForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  try {
+    const userType = document.getElementById('user_type').value;
+    console.log('Registering user with type:', userType);
+    
+    const payload = {
+      user_type: userType,
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      location: document.getElementById('location').value,
+      bio: document.getElementById('bio').value,
+    };
+    
+    // Add conditional fields based on user type
+    if (userType === 'Alumni') {
+      payload.alumni_id = document.getElementById('alumni_id').value || null;
+      payload.graduation_year = document.getElementById('graduation_year').value || null;
+      payload.year_of_studying = null;
+      payload.student_id = null;
+      payload.company = document.getElementById('company').value || null;
+      payload.job_title = document.getElementById('job_title').value || null;
+    } else if (userType === 'Current Student') {
+      payload.alumni_id = null;
+      payload.graduation_year = null;
+      payload.year_of_studying = document.getElementById('year_of_studying').value || null;
+      payload.student_id = document.getElementById('student_id').value || null;
+      payload.company = null;
+      payload.job_title = null;
+    }
+    
+    console.log('Registration payload:', payload);
+    const response = await AuthService.register(payload);
+    console.log('Registration successful, token:', response.token);
+    setAuth(response.token);
+    window.location.href = 'dashboard.html';
+  } catch (error) {
+    alert(error.message);
+  }
+});
+</script>
+
+</body>
+</html>

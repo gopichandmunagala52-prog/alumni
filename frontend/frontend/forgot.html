@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgot Password - Alumni Network</title>
+<link rel="stylesheet" href="forgot.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <h2 class="nav-logo">Alumni Network</h2>
+        <ul class="dropdown-menu">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="profile.html" class="profile-link">&#128100;</a></li>
+            <li><a href="index.html" class="logout-btn">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="forgot-content">
+    <div class="container">
+        <div class="forgot-form">
+            <h1>Forgot Your Password?</h1>
+            <p>No worries! Enter your email address and we'll send you a link to reset your password.</p>
+
+            <form id="forgot-form" method="post">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your alumni email" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" required>
+                </div>
+
+                <button type="submit" class="reset-btn">Reset Password</button>
+            </form>
+
+            <div class="additional-options">
+                <p>Remember your password? <a href="login.html">Back to Login</a></p>
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+
+            <div class="help-info">
+                <h3>Need Help?</h3>
+                <p>If you're having trouble accessing your account, please contact our support team at <a href="mailto:support@alumninetwork.edu">support@alumninetwork.edu</a></p>
+                <p>Make sure to use the email address associated with your alumni account.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+const forgotForm = document.getElementById('forgot-form');
+forgotForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await AuthService.forgotPassword({
+      email: document.getElementById('email').value,
+      newPassword: document.getElementById('newPassword').value,
+    });
+    alert('Password reset successful. Please login with new password.');
+    window.location.href = 'login.html';
+  } catch (error) {
+    alert(error.message);
+  }
+});
+</script>
+
+</body>
+</html>

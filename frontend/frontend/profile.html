@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+<link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+<h1>Alumni Profile</h1>
+
+<div class="container">
+
+<p><strong>Name:</strong> <span id="profile-name">Loading...</span></p>
+<p><strong>Email:</strong> <span id="profile-email">Loading...</span></p>
+<p><strong>Graduation Year:</strong> <span id="profile-graduation-year">Loading...</span></p>
+<p><strong>Company:</strong> <span id="profile-company">Loading...</span></p>
+<p><strong>Job Title:</strong> <span id="profile-job-title">Loading...</span></p>
+<p><strong>Location:</strong> <span id="profile-location">Loading...</span></p>
+<p><strong>Bio:</strong> <span id="profile-bio">Loading...</span></p>
+
+<br>
+
+<a href="dashboard.html">Back to Dashboard</a>
+
+</div>
+
+<script src="api.js"></script>
+<script>
+async function loadProfile() {
+  try {
+    const response = await AlumniService.me();
+    // response is already unwrapped user object (not { success, data })
+    document.getElementById('profile-name').textContent = response.name || '-';
+    document.getElementById('profile-email').textContent = response.email || '-';
+    document.getElementById('profile-graduation-year').textContent = response.graduation_year || '-';
+    document.getElementById('profile-company').textContent = response.company || '-';
+    document.getElementById('profile-job-title').textContent = response.job_title || '-';
+    document.getElementById('profile-location').textContent = response.location || '-';
+    document.getElementById('profile-bio').textContent = response.bio || '-';
+  } catch (error) {
+    console.error('Profile error:', error);
+    alert('Unable to load profile. Please login.');
+    logout();
+  }
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

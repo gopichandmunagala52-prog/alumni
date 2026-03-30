@@ -1,0 +1,252 @@
+/* Forgot Password Page Styles */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Navbar Styles */
+.navbar {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: relative;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: block;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #333;
+    margin-right: 15px;
+}
+
+.nav-logo {
+    color: #667eea;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 20px;
+    background: white;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.dropdown-menu li {
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.dropdown-menu a:hover {
+    background: #f8f8f8;
+}
+
+.menu-toggle:checked ~ .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #667eea;
+}
+
+.profile-link {
+    font-size: 1.2em;
+}
+
+.logout-btn {
+    background: #667eea;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition: background 0.3s;
+    font-size: 1em;
+}
+
+.logout-btn:hover {
+    background: #5a6fd8;
+}
+
+/* Forgot Content */
+.forgot-content {
+    padding: 120px 20px 40px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.forgot-form {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.forgot-form h1 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 2em;
+}
+
+.forgot-form p {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #667eea;
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-bottom: 20px;
+}
+
+.reset-btn:hover {
+    background: #5a6fd8;
+}
+
+.additional-options {
+    margin-bottom: 30px;
+}
+
+.additional-options p {
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+
+.additional-options a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.additional-options a:hover {
+    text-decoration: underline;
+}
+
+.help-info {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.help-info h3 {
+    color: #667eea;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.help-info p {
+    margin: 10px 0;
+    color: #666;
+    line-height: 1.5;
+}
+
+.help-info a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.help-info a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Alumni Login</title>
+<link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<h1>Alumni Social Network</h1>
+
+<div class="container">
+
+<h2>Login</h2>
+
+<form id="login-form">
+<label>Account Type</label>
+<select id="accountType" name="accountType" required>
+    <option value="">-- Select Account Type --</option>
+    <option value="Current Student">Current Student</option>
+    <option value="Alumni">Alumni</option>
+</select>
+
+<label id="idLabel" style="display:none;"></label>
+<input id="idField" name="idField" type="text" placeholder="" style="display:none;" required>
+
+<label>Email</label>
+<input id="email" name="email" type="email" placeholder="Enter email" required>
+
+<label>Password</label>
+<div class="password-input-container">
+    <input id="password" name="password" type="password" placeholder="Enter password" required>
+    <button type="button" class="toggle-password" data-target="password">
+        <i class="eye-icon">👁️</i>
+    </button>
+</div>
+
+
+<button type="submit">Login</button>
+
+</form>
+
+<br>
+
+<a href="signup.html">Create Account</a>
+
+<br><br>
+
+<a href="forgot.html">Forgot Password?</a>
+
+</div>
+
+<script src="api.js"></script>
+<script>
+// Handle account type change to show/hide ID field
+document.getElementById('accountType').addEventListener('change', function() {
+  const accountType = this.value;
+  const idLabel = document.getElementById('idLabel');
+  const idField = document.getElementById('idField');
+  
+  if (accountType === 'Current Student') {
+    idLabel.textContent = 'Student ID';
+    idField.placeholder = 'Enter Student ID (e.g., ST001)';
+    idLabel.style.display = 'block';
+    idField.style.display = 'block';
+    idField.required = true;
+  } else if (accountType === 'Alumni') {
+    idLabel.textContent = 'Alumni ID';
+    idField.placeholder = 'Enter Alumni ID (e.g., AL001)';
+    idLabel.style.display = 'block';
+    idField.style.display = 'block';
+    idField.required = true;
+  } else {
+    idLabel.style.display = 'none';
+    idField.style.display = 'none';
+    idField.required = false;
+  }
+});
+
+const loginForm = document.getElementById('login-form');
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const accountType = document.getElementById('accountType').value;
+    const idField = document.getElementById('idField').value;
+    
+    const loginData = {
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      user_type: accountType,
+    };
+    
+    // Add student_id or alumni_id based on account type
+    if (accountType === 'Current Student') {
+      loginData.student_id = idField;
+    } else if (accountType === 'Alumni') {
+      loginData.alumni_id = idField;
+    }
+    
+    const response = await AuthService.login(loginData);
+
+    console.log('Login response:', response);
+    const token = response.token || (response.data && response.data.token);
+    if (!token) {
+      throw new Error('Login did not return a token. Please check credentials or backend response.');
+    }
+
+    // Store user info including account type
+    const userData = response.data || response;
+    console.log('User data:', userData);
+    
+    // Store account type in localStorage
+    if (userData && userData.user_type) {
+      localStorage.setItem('userType', userData.user_type);
+      localStorage.setItem('userName', userData.name || '');
+      if (userData.student_id) {
+        localStorage.setItem('studentId', userData.student_id);
+      }
+      if (userData.alumni_id) {
+        localStorage.setItem('alumniId', userData.alumni_id);
+      }
+      console.log('Account Type:', userData.user_type);
+    }
+
+    setAuth(token);
+    
+    // Show login success with account type
+    if (userData && userData.user_type) {
+      alert(`Welcome ${userData.name}! Account Type: ${userData.user_type}`);
+    }
+    
+    window.location.href = 'dashboard.html';
+  } catch (error) {
+    console.error('Login error:', error);
+    alert(error.message || 'Login failed');
+  }
+});
+
+// Password visibility toggle functionality
+document.querySelectorAll('.toggle-password').forEach(button => {
+    button.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const input = document.getElementById(targetId);
+        const icon = this.querySelector('.eye-icon');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = '🙈'; // Closed eye when visible
+        } else {
+            input.type = 'password';
+            icon.textContent = '👁️'; // Open eye when hidden
+        }
+    });
+});
+</script>
+
+</body>
+</html>

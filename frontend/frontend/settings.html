@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - Alumni Network</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <h2 class="nav-logo">Alumni Network</h2>
+        <ul class="dropdown-menu">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="changepassword.html">Change Password</a></li>
+        </ul>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="profile.html" class="profile-link">&#128100;</a></li>
+            <li><a href="index.html" class="logout-btn">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="settings-content">
+    <div class="container">
+        <h1>Account Settings</h1>
+        <p>Manage your account preferences and privacy settings.</p>
+
+        <div class="settings-grid">
+            <div class="settings-section">
+                <h2>Profile Information</h2>
+                <form id="settings-form" class="settings-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" value="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" value="" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" value="john.doe@alumni.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="graduation-year">Graduation Year</label>
+                        <input type="number" id="graduation-year" value="2015" min="1950" max="2030">
+                    </div>
+                    <div class="form-group">
+                        <label for="current-company">Current Company</label>
+                        <input type="text" id="current-company" value="TechCorp Inc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="job-title">Job Title</label>
+                        <input type="text" id="job-title" value="Senior Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" value="San Francisco, CA">
+                    </div>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </form>
+            </div>
+
+            <div class="settings-section">
+                <h2>Privacy Settings</h2>
+                <div class="privacy-settings">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Profile Visibility</h4>
+                            <p>Control who can see your profile information</p>
+                        </div>
+                        <select class="setting-select">
+                            <option>Public</option>
+                            <option>Alumni Only</option>
+                            <option>Private</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Show Email Address</h4>
+                            <p>Allow others to see your email address</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Show Phone Number</h4>
+                            <p>Allow others to see your phone number</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Activity Status</h4>
+                            <p>Show when you're online</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>Notification Preferences</h2>
+                <div class="notification-settings">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email Notifications</h4>
+                            <p>Receive updates via email</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Job Alerts</h4>
+                            <p>Get notified about new job opportunities</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Event Invitations</h4>
+                            <p>Receive invitations to alumni events</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Message Notifications</h4>
+                            <p>Get notified when you receive messages</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>Security</h2>
+                <div class="security-settings">
+                    <button class="action-btn">Change Password</button>
+                    <button class="action-btn">Enable Two-Factor Authentication</button>
+                    <button class="action-btn danger">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+async function loadSettings() {
+  try {
+    const response = await AlumniService.me();
+    // response is already unwrapped user object (not { success, data })
+    const profile = response;
+    const [first, ...rest] = (profile.name || '').split(' ');
+
+    document.getElementById('first-name').value = first || '';
+    document.getElementById('last-name').value = rest.join(' ') || '';
+    document.getElementById('email').value = profile.email || '';
+    document.getElementById('graduation-year').value = profile.graduation_year || '';
+    document.getElementById('current-company').value = profile.company || '';
+    document.getElementById('job-title').value = profile.job_title || '';
+    document.getElementById('location').value = profile.location || '';
+  } catch (error) {
+    console.error('Settings error:', error);
+    alert('Not authenticated. Redirecting to login.');
+    logout();
+  }
+}
+
+const settingsForm = document.getElementById('settings-form');
+settingsForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const name = `${document.getElementById('first-name').value.trim()} ${document.getElementById('last-name').value.trim()}`.trim();
+
+    const payload = {
+      name,
+      graduation_year: document.getElementById('graduation-year').value,
+      company: document.getElementById('current-company').value,
+      job_title: document.getElementById('job-title').value,
+      location: document.getElementById('location').value,
+    };
+
+    const response = await AlumniService.updateMe(payload);
+    alert('Settings updated.');
+    loadSettings();
+  } catch (error) {
+    alert(error.message || 'Unable to update profile.');
+  }
+});
+
+loadSettings();
+</script>
+
+</body>
+</html>

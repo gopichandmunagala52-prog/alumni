@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events - Alumni Network</title>
+<link rel="stylesheet" href="events.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <h2 class="nav-logo">Alumni Network</h2>
+        <ul class="dropdown-menu">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="changepassword.html">Change Password</a></li>
+        </ul>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="profile.html" class="profile-link">&#128100;</a></li>
+            <li><a href="index.html" class="logout-btn">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="events-content">
+    <div class="container">
+        <div class="events-header">
+            <h1>Networking Events</h1>
+            <p>Connect with fellow alumni through exciting events, workshops, and reunions.</p>
+            <button class="create-event-btn" id="createEventBtn">+ Create New Event</button>
+        </div>
+
+        <div class="event-filters">
+            <button class="filter-btn active" data-filter="all">All Events</button>
+            <button class="filter-btn" data-filter="Workshop">Workshops</button>
+            <button class="filter-btn" data-filter="Networking">Networking</button>
+        </div>
+
+        <div class="events-grid" id="events-grid">
+            <!-- Events will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Event Details Modal -->
+<div id="eventDetailsModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="eventDetailTitle">Event Details</h2>
+            <button class="close-btn" id="closeEventDetailsModal">&times;</button>
+        </div>
+        <div class="event-details-body" id="eventDetailsBody">
+            <!-- Event details will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Create Event Modal -->
+<div id="createEventModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create New Event</h2>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <form id="eventForm" class="event-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title *</label>
+                    <input type="text" id="eventTitle" name="title" required placeholder="Enter event title">
+                </div>
+                <div class="form-group">
+                    <label for="eventType">Event Type *</label>
+                    <select id="eventType" name="type" required>
+                        <option value="">Select Type</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Networking">Networking</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eventDate">Date *</label>
+                    <input type="date" id="eventDate" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTime">Time (AM/PM) *</label>
+                    <input type="time" id="eventTime" name="time" required title="Select time in 24-hour format (will display as AM/PM)">
+                    <small style="color: #999; font-size: 0.85em; margin-top: 5px;">Time will be displayed in AM/PM format</small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eventLocation">Location *</label>
+                    <input type="text" id="eventLocation" name="location" required placeholder="e.g., University Campus, Zoom, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="eventExpectedAttendees">Expected Attendees</label>
+                    <input type="number" id="eventExpectedAttendees" name="attendees" placeholder="e.g., 100" min="1">
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="eventPurpose">Purpose & Description *</label>
+                <textarea id="eventPurpose" name="description" required placeholder="Describe the event purpose, agenda, and key details..." rows="5"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="eventSpeakers">Featured Speakers/Organizers</label>
+                <input type="text" id="eventSpeakers" name="speakers" placeholder="e.g., John Doe, Jane Smith">
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                <button type="submit" class="submit-btn">Create Event</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+// Helper function to convert 24-hour time to 12-hour AM/PM format
+function convertTo12Hour(time24) {
+    console.log('Converting time:', time24); // DEBUG
+    if (!time24) {
+        console.log('No time provided, returning TBD'); // DEBUG
+        return 'TBD';
+    }
+    
+    // Handle various time formats
+    const timeStr = String(time24).trim();
+    
+    if (!timeStr.includes(':')) {
+        console.log('Invalid time format:', timeStr); // DEBUG
+        return 'TBD';
+    }
+    
+    const [hours, minutes] = timeStr.split(':');
+    const hour = parseInt(hours);
+    
+    if (isNaN(hour)) {
+        console.log('Invalid hour:', hours); // DEBUG
+        return 'TBD';
+    }
+    
+    const hour12 = hour % 12 || 12;
+    const ampm = hour >= 12 ? 'PM' : 'AM';
+    const result = `${hour12}:${minutes} ${ampm}`;
+    console.log('Converted to:', result); // DEBUG
+    return result;
+}
+
+const eventsGrid = document.getElementById('events-grid');
+const createEventBtn = document.getElementById('createEventBtn');
+const createEventModal = document.getElementById('createEventModal');
+const closeModal = document.getElementById('closeModal');
+const cancelBtn = document.getElementById('cancelBtn');
+const eventForm = document.getElementById('eventForm');
+const eventDetailsModal = document.getElementById('eventDetailsModal');
+const closeEventDetailsModal = document.getElementById('closeEventDetailsModal');
+let currentFilter = 'all';
+
+// Event Details Modal Functions
+closeEventDetailsModal.addEventListener('click', () => {
+    eventDetailsModal.classList.remove('active');
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target == eventDetailsModal) {
+        eventDetailsModal.classList.remove('active');
+    }
+});
+
+function openEventDetails(event) {
+    const timeDisplay = event.time ? convertTo12Hour(event.time) : 'TBD';
+    
+    document.getElementById('eventDetailTitle').innerText = event.title;
+    const detailsHTML = `
+        <div class="event-detail-info">
+            <div class="detail-section">
+                <h3>Event Type</h3>
+                <p class="detail-badge">${event.type || 'Event'}</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Date & Time</h3>
+                <p>📅 ${new Date(event.event_date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                <p>⏰ ${timeDisplay}</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Location</h3>
+                <p>📍 ${event.location || 'TBD'}</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Description</h3>
+                <p>${event.description || 'No description available.'}</p>
+            </div>
+            
+            <div class="detail-actions">
+                <button class="close-details-btn">Close</button>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('eventDetailsBody').innerHTML = detailsHTML;
+    
+    document.querySelector('.close-details-btn').addEventListener('click', () => {
+        eventDetailsModal.classList.remove('active');
+    });
+    
+    eventDetailsModal.classList.add('active');
+}
+
+// Create Event Modal Functions
+createEventBtn.addEventListener('click', () => {
+    createEventModal.classList.add('active');
+});
+
+closeModal.addEventListener('click', () => {
+    createEventModal.classList.remove('active');
+    eventForm.reset();
+});
+
+cancelBtn.addEventListener('click', () => {
+    createEventModal.classList.remove('active');
+    eventForm.reset();
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target == createEventModal) {
+        createEventModal.classList.remove('active');
+        eventForm.reset();
+    }
+});
+
+// Filter Button Functions
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all buttons
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        
+        // Add active class to clicked button
+        btn.classList.add('active');
+        
+        // Get filter value
+        currentFilter = btn.getAttribute('data-filter');
+        
+        // Load filtered events
+        loadEvents(currentFilter);
+    });
+});
+
+// Form Submission
+eventForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const title = document.getElementById('eventTitle').value.trim();
+    const type = document.getElementById('eventType').value;
+    const date = document.getElementById('eventDate').value;
+    const time = document.getElementById('eventTime').value;
+    const location = document.getElementById('eventLocation').value.trim();
+    const description = document.getElementById('eventPurpose').value.trim();
+    
+    console.log('Form data:', { title, type, date, time, location, description }); // DEBUG
+    
+    if (!title || !type || !date || !time || !location || !description) {
+        alert('Please fill all required fields!');
+        return;
+    }
+    
+    const formData = {
+        title: title,
+        type: type,
+        event_date: date,
+        time: time,
+        location: location,
+        description: description
+    };
+    
+    console.log('Sending to API:', formData); // DEBUG
+
+    try {
+        const response = await EventService.create(formData);
+        console.log('API response:', response); // DEBUG
+        
+        if (response.success) {
+            alert('Event created successfully!');
+            createEventModal.classList.remove('active');
+            eventForm.reset();
+            loadEvents(currentFilter);
+        } else {
+            alert('Error: ' + (response.message || 'Failed to create event'));
+        }
+    } catch (error) {
+        console.error('Error creating event:', error);
+        alert('Error: ' + error.message);
+    }
+});
+
+// Load Events
+async function loadEvents(filterType = 'all') {
+    try {
+        let url = '/api/events';
+        if (filterType && filterType !== 'all') {
+            url += `?type=${filterType}`;
+        }
+        const response = await fetch(url);
+        const result = await response.json();
+        
+        if (result.success) {
+            renderEvents(result.data);
+        } else {
+            eventsGrid.innerHTML = '<p>Error loading events.</p>';
+        }
+    } catch (error) {
+        console.error('Error fetching events:', error);
+        eventsGrid.innerHTML = '<p>Error loading events.</p>';
+    }
+}
+
+// Render Events
+function renderEvents(events) {
+    if (!events || !events.length) {
+        eventsGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #666;">No events available for this category.</p>';
+        return;
+    }
+    
+    eventsGrid.innerHTML = events.map(event => {
+        console.log('Rendering event:', event); // DEBUG
+        const timeDisplay = event.time ? convertTo12Hour(event.time) : 'TBD';
+        console.log('Time display for event:', event.title, '=', timeDisplay); // DEBUG
+        return `
+        <div class="event-card" data-event-id="${event.id}">
+            <div class="event-image">
+                <span class="event-type">${event.type || 'Event'}</span>
+            </div>
+            <div class="event-details">
+                <h3>${event.title}</h3>
+                <div class="event-meta">
+                    <span class="date">📅 ${new Date(event.event_date).toLocaleDateString()}</span>
+                    <span class="time">⏰ ${timeDisplay}</span>
+                    <span class="location">📍 ${event.location || 'TBD'}</span>
+                </div>
+                <p>${event.description || 'No description available.'}</p>
+            </div>
+        </div>
+    `;
+    }).join('');
+    
+    console.log('Events rendered to HTML'); // DEBUG
+}
+
+document.querySelector('.logout-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    logout();
+});
+
+// Initial load
+loadEvents();
+</script>
+
+</body>
+</html>
